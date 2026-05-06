@@ -1,0 +1,178 @@
+<%- include('../partials/header') %>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>بيتك بوكس<br>اشتراكات منزلك الشهرية</h1>
+        <p>وفر وقتك ومالك مع باقاتنا الشهرية المتنوعة. توصيل مجاني لجميع محافظات الأردن.</p>
+        <div class="hero-buttons">
+            <a href="/packages" class="btn btn-lg btn-outline">تصفح الباقات</a>
+            <a href="/how-it-works" class="btn btn-lg btn-secondary">كيف يعمل النظام</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <div class="section-header">
+            <h2>لماذا تختار Bayti Box؟</h2>
+            <p>نقدم لك تجربة تسوق فريدة توفر عليك الوقت والجهد والمال</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h3>توفير في المال</h3>
+                <p>وفر حتى 25% من أسعار المنتجات عند اشتراكك في باقاتنا الشهرية</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h3>توفير في الوقت</h3>
+                <p>لا داعي للذهاب للسوبرماركت، نحن نوصلك كل احتياجاتك لباب بيتك</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h3>جودة مضمونة</h3>
+                <p>نختار لك أفضل المنتجات بأعلى معايير الجودة والأسعار التنافسية</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                </div>
+                <h3>دفع آمن</h3>
+                <p>ادفع عند الاستلام أو استخدم طرق الدفع الإلكترونية الآمنة</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Packages Section -->
+<section class="packages">
+    <div class="container">
+        <div class="section-header">
+            <h2>باقاتنا الشهرية</h2>
+            <p>اختر الباقة المناسبة لاحتياجات عائلتك</p>
+        </div>
+        
+        <div class="packages-grid">
+            <% packages.forEach(function(pkg) { %>
+                <div class="package-card">
+                    <% if (pkg.badge_type) { %>
+                        <span class="package-badge"><%= pkg.badge_type %></span>
+                    <% } %>
+                    
+                    <div class="package-header">
+                        <h3><%= pkg.name_ar %></h3>
+                        <div class="package-price">
+                            <%= pkg.price_monthly %> <span>JOD/شهر</span>
+                        </div>
+                    </div>
+                    
+                    <div class="package-body">
+                        <div class="package-info">
+                            <div class="package-info-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg>
+                                <span><%= pkg.target_audience %></span>
+                            </div>
+                            <div class="package-info-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                                <span><%= pkg.deliveries_per_week %> توصيلات أسبوعية</span>
+                            </div>
+                            <div class="package-info-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span>توفير <%= pkg.savings_percentage %>%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="package-target">
+                            <strong>الفئة المستهدفة:</strong> <%= pkg.target_audience %>
+                        </div>
+                        
+                        <div class="package-items">
+                            <h4>تشمل الباقة:</h4>
+                            <ul class="item-list">
+                                <% const items = db.query('SELECT si.*, p.name_ar FROM subscription_items si JOIN products p ON si.product_id = p.id WHERE si.subscription_id = ?', [pkg.id]); %>
+                                <% items.forEach(function(item) { %>
+                                    <li><%= item.quantity %> x <%= item.name_ar %></li>
+                                <% }); %>
+                            </ul>
+                        </div>
+                        
+                        <div class="package-footer">
+                            <a href="/packages/<%= pkg.id %>" class="btn btn-primary btn-lg">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="/packages" class="btn btn-primary btn-lg">عرض جميع الباقات</a>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works">
+    <div class="container">
+        <div class="section-header">
+            <h2>كيف يعمل النظام؟</h2>
+            <p>ثلاث خطوات بسيطة للحصول على احتياجات منزلك شهرياً</p>
+        </div>
+        
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>اختر الباقة</h3>
+                <p>تصفح باقاتنا الشهرية واختر الأنسب لاحتياجات عائلتك</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>خصص طلبك</h3>
+                <p>أضف أو احذف منتجات حسب رغبتك قبل إتمام الاشتراك</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>استلم طلبك</h3>
+                <p>نحن نوصلك طلبك لباب بيتك حسب الجدول الزمني المختار</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 5rem 0; text-align: center;">
+    <div class="container">
+        <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;">جاهز لتوفير وقتك ومالك؟</h2>
+        <p style="font-size: 1.25rem; opacity: 0.95; margin-bottom: 2rem;">انضم إلى مئات العملاء السعداء في جميع أنحاء الأردن</p>
+        <a href="/auth/register" class="btn btn-lg btn-outline" style="border-color: white; color: white;">ابدأ الآن مجاناً</a>
+    </div>
+</section>
+
+<%- include('../partials/footer') %>

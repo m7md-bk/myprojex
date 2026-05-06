@@ -1,0 +1,97 @@
+<%- include('../../partials/header') %>
+
+<div class="container" style="padding: 3rem 0;">
+    <div class="page-header">
+        <h1><%= pkg.name_ar %></h1>
+        <p><%= pkg.description_ar %></p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+        <div class="card">
+            <div class="card-header">
+                <h3>محتويات الباقة</h3>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>المنتج</th>
+                                <th>الكمية</th>
+                                <th>السعر الفردي</th>
+                                <th>الإجمالي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% items.forEach(function(item) { %>
+                                <tr>
+                                    <td><%= item.product_name %></td>
+                                    <td><%= item.quantity %></td>
+                                    <td><%= item.product_price.toFixed(2) %> JOD</td>
+                                    <td><%=(item.product_price * item.quantity).toFixed(2)%> JOD</td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                        <tfoot>
+                            <tr style="background: var(--bg-tertiary); font-weight: 700;">
+                                <td colspan="3">القيمة الإجمالية للمنتجات:</td>
+                                <td><%= totalValue %> JOD</td>
+                            </tr>
+                            <tr style="background: var(--primary-color); color: white; font-weight: 700;">
+                                <td colspan="3">سعر الباقة الشهري:</td>
+                                <td><%= pkg.price_monthly %> JOD</td>
+                            </tr>
+                            <tr style="background: var(--bg-tertiary);">
+                                <td colspan="3">نسبة التوفير:</td>
+                                <td style="color: var(--success-color); font-weight: 700;"><%= pkg.savings_percentage %>%</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <div class="card" style="position: sticky; top: 90px;">
+                <div class="card-header">
+                    <h3>تفاصيل الباقة</h3>
+                </div>
+                <div class="card-body">
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">الفئة المستهدفة:</strong>
+                        <span class="badge badge-primary"><%= pkg.target_audience %></span>
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">عدد التوصيلات الأسبوعية:</strong>
+                        <span style="font-size: 1.25rem; font-weight: 700; color: var(--primary-color);"><%= pkg.deliveries_per_week %> توصيلات</span>
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <strong style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">السعر الشهري:</strong>
+                        <span style="font-size: 2rem; font-weight: 800; color: var(--primary-color);"><%= pkg.price_monthly %> JOD</span>
+                    </div>
+                    
+                    <% if (pkg.badge_type) { %>
+                        <div style="margin-bottom: 1.5rem;">
+                            <span class="badge badge-warning" style="font-size: 0.875rem;"><%= pkg.badge_type %></span>
+                        </div>
+                    <% } %>
+                    
+                    <form action="/packages/<%= pkg.id %>/cart" method="POST">
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 1rem;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="margin-left: 0.5rem;">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            أضف إلى السلة
+                        </button>
+                    </form>
+                    
+                    <a href="/packages" class="btn btn-secondary" style="width: 100%;">العودة للباقات</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../../partials/footer') %>

@@ -1,0 +1,86 @@
+<%- include('../../partials/header') %>
+
+<div class="container" style="padding: 3rem 0;">
+    <div class="page-header">
+        <h1>التسجيل كسائق</h1>
+        <p>انضم إلى فريق السواقين وزد دخلك مع Bayti Box</p>
+    </div>
+    
+    <div class="card" style="max-width: 700px; margin: 0 auto;">
+        <div class="card-body">
+            <% if (typeof error !== 'undefined' && error) { %>
+                <div class="alert alert-error"><%= error %></div>
+            <% } %>
+            
+            <form action="/auth/driver-register" method="POST">
+                <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">المعلومات الشخصية</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الأول *</label>
+                        <input type="text" name="first_name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">اسم العائلة *</label>
+                        <input type="text" name="last_name" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني *</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف *</label>
+                    <input type="tel" name="phone" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">كلمة المرور *</label>
+                    <input type="password" name="password" class="form-control" required minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">تأكيد كلمة المرور *</label>
+                    <input type="password" name="confirm_password" class="form-control" required>
+                </div>
+                
+                <h3 style="margin: 2rem 0 1.5rem; color: var(--text-primary);">معلومات السيارة والرخصة</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">رقم الرخصة *</label>
+                    <input type="text" name="license_number" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">نوع المركبة</label>
+                    <select name="vehicle_type" class="form-control">
+                        <option value="">اختر النوع</option>
+                        <option value="sedan">سيدان</option>
+                        <option value="suv">SUV</option>
+                        <option value="van">فان</option>
+                        <option value="motorcycle">دراجة نارية</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">رقم لوحة المركبة</label>
+                    <input type="text" name="vehicle_plate" class="form-control" placeholder="أ-ب-1234">
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">إرسال الطلب</button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                <p style="color: var(--text-secondary); font-size: 0.9375rem;">
+                    لديك حساب بالفعل؟
+                    <a href="/auth/login" style="color: var(--primary-color); font-weight: 600;">تسجيل الدخول</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../../partials/footer') %>
