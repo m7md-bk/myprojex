@@ -1,0 +1,130 @@
+<%- include('../partials/header') %>
+
+<div class="container" style="padding: 3rem 0;">
+    <div class="page-header">
+        <h1>سلة التسوق</h1>
+        <p>راجع طلبك قبل إتمام الشراء</p>
+    </div>
+    
+    <% if (cartItems.length === 0) { %>
+        <div class="empty-state">
+            <div class="empty-state-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+            </div>
+            <h3>سلتك فارغة</h3>
+            <p>لم تضف أي باقات إلى سلتك بعد</p>
+            <a href="/packages" class="btn btn-primary">تصفح الباقات</a>
+        </div>
+    <% } else { %>
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+            <div>
+                <% cartItems.forEach(function(item) { %>
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color: var(--primary-color);">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                            </svg>
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name"><%= item.package_name %></div>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">
+                                <%= item.deliveries_per_week %> توصيلات أسبوعية
+                            </p>
+                            <div class="cart-item-price"><%= item.price_monthly.toFixed(2) %> JOD/شهر</div>
+                        </div>
+                        <form action="/cart/remove/<%= item.id %>" method="POST">
+                            <button type="submit" class="cart-item-remove">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                <% }); %>
+            </div>
+            
+            <div>
+                <div class="card" style="position: sticky; top: 90px;">
+                    <div class="card-header">
+                        <h3>ملخص الطلب</h3>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                            <span style="color: var(--text-secondary);">المجموع الفرعي</span>
+                            <span style="font-weight: 600;"><%= total %> JOD</span>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                            <span style="color: var(--text-secondary);">رسوم التوصيل</span>
+                            <span style="font-weight: 600; color: var(--success-color);">مجاني</span>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 1.25rem; font-weight: 700;">
+                            <span>الإجمالي</span>
+                            <span style="color: var(--primary-color);"><%= total %> JOD</span>
+                        </div>
+                        
+                        <button data-modal="checkout-modal" class="btn btn-primary btn-lg" style="width: 100%;">إتمام الطلب</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal-overlay" id="checkout-modal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>إتمام الطلب</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <form action="/cart/checkout" method="POST">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">المحافظة *</label>
+                    <select name="governorate_id" class="form-control" required>
+                        <option value="1">عمان</option>
+                        <option value="2">الزرقاء</option>
+                        <option value="3">إربد</option>
+                        <option value="4">المفرق</option>
+                        <option value="5">السلط</option>
+                        <option value="6">جرش</option>
+                        <option value="7">عجلون</option>
+                        <option value="8">العقبة</option>
+                        <option value="9">الكرك</option>
+                        <option value="10">مادبا</option>
+                        <option value="11">معان</option>
+                        <option value="12">الطفيلة</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">العنوان بالتفصيل *</label>
+                    <textarea name="address" class="form-control" rows="4" placeholder="المدينة، المنطقة، الشارع، رقم البناء..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">ملاحظات إضافية</label>
+                    <textarea name="notes" class="form-control" rows="2" placeholder="أي ملاحظات خاصة بالتوصيل..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">طريقة الدفع</label>
+                    <select name="payment_method" class="form-control">
+                        <option value="cod">الدفع عند الاستلام</option>
+                        <option value="card">بطاقة ائتمان (قريباً)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary modal-close">إلغاء</button>
+                <button type="submit" class="btn btn-primary">تأكيد الطلب</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
